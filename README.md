@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# V Care Health Services website
 
-## Getting Started
+Website for **V Care Health Services**, home care staff for Mumbai and Navi Mumbai.
 
-First, run the development server:
+- **Clients** browse services, then call, WhatsApp or send a booking request.
+- **Job seekers** (nurses, caretakers, japa maids, nannies, maids, cooks) register through a form. Their details are stored in Postgres.
+- **Admin** (`/admin`, password protected) lists bookings and job seekers, lets you filter by status or job, update status, add notes and export CSV.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+- Next.js 16 (App Router, Cache Components) + TypeScript
+- Tailwind CSS v4
+- Postgres + Drizzle ORM (works with Neon, Supabase or any Postgres)
+- Server Actions + Zod validation, honeypot spam protection
+- Fonts self-hosted from npm (Baloo 2 + Mukta, both support Devanagari for a future Hindi/Marathi version)
+
+## Project layout
+
+```
+src/
+  app/
+    (site)/           public pages: home, services, services/[slug], book, careers, about, contact, privacy
+    admin/            admin login + dashboard (noindex)
+    api/admin/export  CSV export (admin only)
+    actions.ts        booking + job application server actions
+    sitemap.ts robots.ts manifest.ts opengraph-image.tsx icon.svg
+  components/         header, footer, forms, toran, FAQ, JSON-LD …
+  db/                 Drizzle schema + client
+  lib/
+    site.ts           ← business name, phone, areas, hours (edit me)
+    services.ts       ← service content, shifts, job roles (edit me)
+drizzle/              SQL migrations
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local      # fill in DATABASE_URL etc.
+cp .env.example .env            # drizzle-kit reads .env (only DATABASE_URL is needed)
+npm run db:migrate              # creates the tables
+npm run dev                     # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Quick local Postgres with Docker:
 
-## Learn More
+```bash
+docker run -d --name vcare-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=vcare -p 5432:5432 postgres:16
+# DATABASE_URL="postgres://postgres:postgres@localhost:5432/vcare"
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | What it is |
+| --- | --- | --- |
+| `DATABASE_URL` | yes | Postgres connection string (pooled is fine) |
+| `DATABASE_URL_UNPOOLED` | no | Direct connection string, used only by migrations |
+| `NEXT_PUBLIC_SITE_URL` | yes | Live URL, e.g. `https://www.yourdomain.in` (no trailing slash). Used for canonical URLs, sitemap and Open Graph |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | no | Shows an email on the contact page |
+| `ADMIN_PASSWORD` | yes | Password for `/admin` |
+| `ADMIN_SESSION_SECRET` | yes | 32+ random characters: `openssl rand -hex 32` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy to Vercel
 
-## Deploy on Vercel
+1. Push this folder to a GitHub repo.
+2. On vercel.com, click **Add New → Project** and import the repo. The framework is detected as Next.js.
+3. **Database:** in the project, open **Storage → Create → Neon (Postgres)** and connect it. Vercel adds `DATABASE_URL` (and an unpooled URL) to the environment automatically. Supabase works too; paste its connection string as `DATABASE_URL`.
+4. Under **Settings → Environment Variables**, add `NEXT_PUBLIC_SITE_URL`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
+5. Create the tables once, from your machine, with the same database URL:
+   ```bash
+   DATABASE_URL="<neon url>" npm run db:migrate
+   ```
+6. Redeploy. Test the booking form and the careers form, then check `/admin`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+When you change `src/db/schema.ts` later: run `npm run db:generate`, commit the new file in `drizzle/`, then run `npm run db:migrate` against production.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Connect your domain
+
+1. Buy the domain (GoDaddy, Hostinger, Namecheap, BigRock …).
+2. In Vercel: **Project → Settings → Domains → Add**, enter `yourdomain.in`, and also add `www.yourdomain.in` (set one to redirect to the other).
+3. Vercel shows the exact DNS records to add. Usually that's an **A** record for the root domain and a **CNAME** for `www`. Add them in your registrar's DNS settings. HTTPS is issued automatically once DNS resolves (minutes to a few hours).
+4. Update `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy.
+
+## After launch: SEO checklist
+
+- [ ] Add the site to **Google Search Console** (verify via DNS) and submit `https://yourdomain.in/sitemap.xml`.
+- [ ] Create or claim a **Google Business Profile** for V Care (a service-area business covering Mumbai and Navi Mumbai) and link it to the website. For local searches like "home nurse near me" this matters more than anything else.
+- [ ] Use the same name, phone and website everywhere (Justdial, Sulekha, Facebook, Instagram).
+- [ ] Ask real clients for Google reviews.
+- [ ] Add real photos (team, training, office) in place of icons where possible.
+
+## What's included for SEO
+
+- Per-page titles, descriptions, canonical URLs, Open Graph and Twitter cards
+- A separate, keyword-focused page for each service (`/services/...`)
+- JSON-LD: `LocalBusiness` with service catalogue and area served, `Service`, `FAQPage`, `BreadcrumbList`
+- `sitemap.xml`, `robots.txt` (admin and API blocked), web manifest, generated OG image
+- All public pages are statically pre-rendered, so they load fast
+
+## Content to confirm before launch
+
+Search the code for these and replace them with real details:
+
+- `src/lib/site.ts` → `hours` (placeholder: "Every day, 8 am – 9 pm"), the `areas` lists, the email
+- `src/lib/services.ts` → duties, shifts and FAQ answers for each service
+- `src/app/(site)/about/page.tsx` → the founders' own story (see the `TODO`)
+- `src/app/(site)/privacy/page.tsx` → have it reviewed (DPDP Act)
