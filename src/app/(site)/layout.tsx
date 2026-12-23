@@ -15,7 +15,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       </a>
       <JsonLd data={businessJsonLd()} />
       <SiteHeader />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 text-ink-soft">
         {children}
       </main>
       <SiteFooter />

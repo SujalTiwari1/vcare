@@ -12,7 +12,7 @@ Website for **V Care Health Services**, home care staff for Mumbai and Navi Mumb
 - Tailwind CSS v4
 - Postgres + Drizzle ORM (works with Neon, Supabase or any Postgres)
 - Server Actions + Zod validation, honeypot spam protection
-- Fonts self-hosted from npm (Baloo 2 + Mukta, both support Devanagari for a future Hindi/Marathi version)
+- Fonts self-hosted from npm (Anek Latin + Mukta; Anek Devanagari and Mukta cover a future Hindi/Marathi version)
 
 ## Project layout
 
@@ -23,7 +23,7 @@ src/
     admin/            admin login + dashboard (noindex)
     api/admin/export  CSV export (admin only)
     actions.ts        booking + job application server actions
-    sitemap.ts robots.ts manifest.ts opengraph-image.tsx icon.svg
+    sitemap.ts robots.ts manifest.ts opengraph-image.tsx icon.png apple-icon.png favicon.ico
   components/         header, footer, forms, toran, FAQ, JSON-LD …
   db/                 Drizzle schema + client
   lib/

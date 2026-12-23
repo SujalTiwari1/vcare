@@ -19,21 +19,21 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
 
   if (state.ok && dismissed !== state) {
     return (
-      <div role="status" className="rounded-2xl border border-leaf/25 bg-mist p-6 sm:p-8">
-        <CheckCircle2 className="h-10 w-10 text-leaf" aria-hidden="true" />
-        <h3 className="mt-3 text-2xl">Request sent</h3>
+      <div role="status" className="rounded-card border border-line bg-white p-6">
+        <CheckCircle2 size={20} strokeWidth={1.75} className="text-leaf" aria-hidden="true" />
+        <h3 className="mt-2 text-h3">Request sent</h3>
         <p className="mt-2 max-w-prose">{state.message}</p>
         {state.whatsapp && (
           <>
             <p className="mt-4 text-ink-soft">Want a quicker reply? Send the same details on WhatsApp.</p>
-            <a href={state.whatsapp} target="_blank" rel="noopener noreferrer" className="btn mt-3 bg-[#25D366] text-white hover:bg-[#1ebe5b]">
+            <a href={state.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-3">
               <WhatsAppIcon className="h-5 w-5" /> Send on WhatsApp
             </a>
           </>
         )}
         <button
           type="button"
-          className="mt-5 block font-semibold text-leaf underline underline-offset-4"
+          className="link link-block mt-4 cursor-pointer"
           onClick={() => {
             setDismissed(state);
             setFormKey((k) => k + 1);
@@ -47,15 +47,15 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
 
   const e = state.errors ?? {};
   return (
-    <form key={formKey} action={action} className="relative grid gap-5" noValidate>
+    <form key={formKey} action={action} className="relative grid gap-4" noValidate>
       <Honeypot />
       <FormAlert state={state} />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field id="b-name" label="Your name" error={e.name}>
           <input id="b-name" name="name" className="field" autoComplete="name" required defaultValue={val(state, "name")} {...invalid(state, "name")} />
         </Field>
         <Field id="b-phone" label="Mobile number" error={e.phone}>
-          <input id="b-phone" name="phone" type="tel" inputMode="numeric" className="field" autoComplete="tel" placeholder="10-digit number" required defaultValue={val(state, "phone")} {...invalid(state, "phone")} />
+          <input id="b-phone" name="phone" type="tel" inputMode="numeric" className="field field-narrow" autoComplete="tel" placeholder="10-digit number" required defaultValue={val(state, "phone")} {...invalid(state, "phone")} />
         </Field>
       </div>
 
@@ -71,7 +71,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
         </select>
       </Field>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field id="b-shift" label="Shift" optional error={e.shift}>
           <select id="b-shift" name="shift" className="field" defaultValue={val(state, "shift") ?? ""}>
             <option value="">Choose a shift</option>
@@ -81,11 +81,11 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
           </select>
         </Field>
         <Field id="b-start" label="Start date" optional error={e.startDate}>
-          <input id="b-start" name="startDate" type="date" className="field" defaultValue={val(state, "startDate")} />
+          <input id="b-start" name="startDate" type="date" className="field field-narrow" defaultValue={val(state, "startDate")} />
         </Field>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field id="b-city" label="City" error={e.city}>
           <select id="b-city" name="city" className="field" required defaultValue={val(state, "city") ?? ""} {...invalid(state, "city")}>
             <option value="" disabled>
@@ -110,7 +110,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
       </Field>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn-primary px-7 text-lg" disabled={pending}>
+        <button type="submit" className="btn btn-primary" disabled={pending}>
           {pending ? "Sending…" : "Send booking request"}
         </button>
         <p className="text-sm text-ink-soft">We call you back to confirm. No payment needed now.</p>

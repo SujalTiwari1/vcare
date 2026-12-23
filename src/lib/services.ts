@@ -17,12 +17,12 @@ export const services: Service[] = [
   {
     slug: "nursing-patient-care",
     name: "Nursing staff & patient care",
-    short: "Trained nurses and patient caretakers for recovery at home after hospital, surgery or illness.",
+    short: "Patient caretakers and trained nurses for recovery at home after hospital, surgery or illness.",
     metaTitle: "Home Nursing & Patient Care in Mumbai",
     metaDescription:
       "Book trained home nurses and patient caretakers in Mumbai and Navi Mumbai. 12-hour and 24-hour shifts for post-surgery, post-hospital and long-term care.",
     intro:
-      "Coming home from hospital is a relief, but the care still has to continue. We arrange trained nurses and patient caretakers who follow your doctor's plan at home, so your family can rest.",
+      "For patients just home from hospital or surgery. Our nurses and caretakers follow your doctor's instructions.",
     includes: [
       "Medicine reminders and giving medicines as prescribed",
       "Checking and recording BP, sugar, temperature and oxygen",
@@ -40,11 +40,11 @@ export const services: Service[] = [
     faqs: [
       {
         q: "What is the difference between a nurse and a patient caretaker?",
-        a: "A nurse (GNM/ANM) handles medical tasks such as injections, dressings, IV and tube care. A caretaker helps with daily needs like bathing, feeding, moving and companionship. Tell us the patient's condition and we will suggest the right person.",
+        a: "A nurse (GNM/ANM) handles medical tasks such as injections, dressings, IV and tube care. A caretaker helps with daily needs like bathing, feeding, moving and companionship. Tell us the patient's condition and we'll suggest the right person.",
       },
       {
         q: "How soon can someone start?",
-        a: "It depends on the role and your area. Call or WhatsApp us, especially for urgent requirements, and we will tell you the earliest start we can arrange.",
+        a: "It depends on the role and your area. Call or WhatsApp us, especially for urgent requirements, and we'll tell you the earliest start we can arrange.",
       },
     ],
     roles: ["Nurse (GNM / ANM)", "Patient caretaker / Ward attendant"],
@@ -52,7 +52,7 @@ export const services: Service[] = [
   {
     slug: "elderly-bedridden-care",
     name: "Elderly & bedridden patient care",
-    short: "Patient, respectful caretakers for elderly parents and bedridden patients, day or night.",
+    short: "Caretakers for elderly parents and bedridden patients, day or night.",
     metaTitle: "Elderly Care & Bedridden Patient Care at Home in Mumbai",
     metaDescription:
       "Caretakers for elderly parents and bedridden patients at home in Mumbai and Navi Mumbai. Day, night and 24-hour live-in attendants.",
@@ -75,11 +75,11 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Can we get a male or female caretaker?",
-        a: "Yes. Tell us your preference when you book and we will match accordingly.",
+        a: "Yes. Tell us your preference when you book and we'll look for someone who suits you.",
       },
       {
         q: "What if the caretaker is not the right fit?",
-        a: "Let us know. We will talk to you, understand what is not working and arrange a replacement where needed.",
+        a: "Let us know. We'll talk to you, understand what is not working and arrange a replacement where needed.",
       },
     ],
     roles: ["Elderly caretaker", "Patient caretaker / Ward attendant"],
@@ -92,7 +92,7 @@ export const services: Service[] = [
     metaDescription:
       "Experienced japa maids, baby caretakers and nannies in Mumbai and Navi Mumbai for newborn care, new mothers and young children.",
     intro:
-      "The first months with a baby are precious and exhausting. Our baby caretakers and japa maids help with the baby and the new mother, so the whole family gets some sleep.",
+      "Japa maids and baby caretakers help with the newborn and the mother, day or night.",
     includes: [
       "Bathing, massage, burping and diaper changes",
       "Help with feeding and sterilising bottles",
@@ -114,7 +114,7 @@ export const services: Service[] = [
       },
       {
         q: "Do you provide nannies for older children?",
-        a: "Yes. Tell us the child's age and routine and we will suggest a suitable nanny.",
+        a: "Yes. Tell us the child's age and routine and we'll suggest a suitable nanny.",
       },
     ],
     roles: ["Japa maid / Baby caretaker", "Nanny"],
@@ -122,7 +122,7 @@ export const services: Service[] = [
   {
     slug: "maid-cook-domestic-help",
     name: "Maid, cook & domestic help",
-    short: "Reliable maids, cooks and all-round domestic help, full-time or part-time.",
+    short: "Maids, cooks and all-round help, part-time, full-time or live-in.",
     metaTitle: "Maids, Cooks & Domestic Help in Mumbai",
     metaDescription:
       "Hire full-time or part-time maids, cooks and domestic helpers in Mumbai and Navi Mumbai. Live-in and daily options.",
@@ -144,7 +144,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Can I get a cook who makes food from my region?",
-        a: "Tell us the cuisine you prefer, such as Maharashtrian, Gujarati, North Indian or South Indian, and we will try to match a cook who knows it.",
+        a: "Tell us the cuisine you prefer, such as Maharashtrian, Gujarati, North Indian or South Indian, and we'll try to match a cook who knows it.",
       },
       {
         q: "Do you provide part-time maids?",
@@ -161,7 +161,7 @@ export const services: Service[] = [
     metaDescription:
       "Book blood test and lab sample collection at home in Mumbai and Navi Mumbai. Useful for elderly and bedridden patients.",
     intro:
-      "Getting a bedridden or elderly patient to a lab is hard. Book a home visit and a trained phlebotomist will collect the sample at your home.",
+      "Getting a bedridden or elderly patient to a lab is hard. Book a home visit and a phlebotomist will collect the sample at your home.",
     includes: [
       "Blood sample collection at home",
       "Urine and other samples as advised by your doctor",
@@ -181,7 +181,7 @@ export const services: Service[] = [
       },
       {
         q: "Where do I get the report?",
-        a: "We will tell you how the report will be shared when you book.",
+        a: "We'll tell you how the report will be shared when you book.",
       },
     ],
     roles: ["Phlebotomist / Lab technician"],

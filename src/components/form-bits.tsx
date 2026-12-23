@@ -54,7 +54,7 @@ export function ChipGroup({
   return (
     <fieldset aria-describedby={error ? `${name}-error` : undefined}>
       <legend className="field-label">{legend}</legend>
-      {hint && <p className="field-hint -mt-0.5 mb-2">{hint}</p>}
+      {hint && <p className="field-hint mb-2">{hint}</p>}
       <div className="flex flex-wrap gap-2">
         {options.map((o) => {
           const id = `${name}-${o.replace(/\W+/g, "-").toLowerCase()}`;
@@ -99,7 +99,7 @@ export function Honeypot() {
 export function FormAlert({ state }: { state: FormState }) {
   if (!state.message || state.ok) return null;
   return (
-    <p role="alert" className="rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 text-danger">
+    <p role="alert" className="rounded-md border border-danger bg-white px-4 py-3 text-danger">
       {state.message}
     </p>
   );

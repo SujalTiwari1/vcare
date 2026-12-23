@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { BookingForm } from "@/components/booking-form";
 import { WhatsAppIcon } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
@@ -19,42 +19,40 @@ export default function ContactPage() {
         intro="Call, WhatsApp or send us a message. We'll get back to you about availability."
         crumbs={[{ href: "/contact", label: "Contact" }]}
       />
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[1fr_1.6fr]">
-        <div className="grid h-fit gap-6">
-          <a href={telLink} className="flex items-start gap-4 rounded-2xl border border-line p-5 hover:border-leaf">
-            <Phone className="mt-1 h-6 w-6 text-leaf" aria-hidden="true" />
-            <span>
-              <span className="block font-semibold">Call us</span>
-              <span className="block font-display text-2xl font-bold text-leaf">{site.phoneDisplay}</span>
-              <span className="block text-sm text-ink-soft">{site.hours}</span>
-            </span>
-          </a>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 rounded-2xl border border-line p-5 hover:border-leaf">
-            <WhatsAppIcon className="mt-1 h-6 w-6 text-[#1a9e4b]" />
-            <span>
-              <span className="block font-semibold">WhatsApp</span>
-              <span className="block text-ink-soft">Message us on {site.phoneDisplay}</span>
-            </span>
-          </a>
-          {site.email && (
-            <a href={`mailto:${site.email}`} className="flex items-start gap-4 rounded-2xl border border-line p-5 hover:border-leaf">
-              <Mail className="mt-1 h-6 w-6 text-leaf" aria-hidden="true" />
-              <span>
-                <span className="block font-semibold">Email</span>
-                <span className="block text-ink-soft">{site.email}</span>
-              </span>
-            </a>
-          )}
-          <div className="flex items-start gap-4 rounded-2xl bg-mist p-5">
-            <MapPin className="mt-1 h-6 w-6 text-marigold-deep" aria-hidden="true" />
-            <span>
-              <span className="block font-semibold">Service areas</span>
-              <span className="block text-ink-soft">{site.cities.join(" and ")}</span>
-            </span>
+      <section className="wrap grid gap-12 py-12 lg:grid-cols-12 lg:gap-6 lg:py-16">
+        <dl className="h-fit divide-y divide-line border-y border-line lg:col-span-5 lg:pr-8">
+          <div className="py-4">
+            <dt className="font-semibold text-ink">Phone</dt>
+            <dd>
+              <a href={telLink} className="link link-block gap-2 tabular-nums">
+                <Phone size={20} strokeWidth={1.75} aria-hidden="true" /> {site.phoneDisplay}
+              </a>
+              <span className="block text-sm">{site.hours}</span>
+            </dd>
           </div>
-        </div>
-        <div>
-          <h2 className="mb-6 text-3xl text-ink">Send a request</h2>
+          <div className="py-4">
+            <dt className="font-semibold text-ink">WhatsApp</dt>
+            <dd>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link link-block gap-2 tabular-nums">
+                <WhatsAppIcon className="h-5 w-5" /> {site.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          {site.email && (
+            <div className="py-4">
+              <dt className="font-semibold text-ink">Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`} className="link link-block">{site.email}</a>
+              </dd>
+            </div>
+          )}
+          <div className="py-4">
+            <dt className="font-semibold text-ink">Service areas</dt>
+            <dd>{site.cities.join(" and ")}</dd>
+          </div>
+        </dl>
+        <div className="rounded-card border border-line p-4 sm:p-8 lg:col-span-7">
+          <h2 className="mb-6 text-h2">Send a request</h2>
           <BookingForm />
         </div>
       </section>

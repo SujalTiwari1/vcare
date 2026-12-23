@@ -29,37 +29,31 @@ export default function AboutPage() {
     <>
       <PageHero
         title="About V Care"
-        intro={`${site.name} helps families in ${site.cities.join(" and ")} find trusted help at home: nursing and patient care, elderly care, baby care, domestic help and home sample collection.`}
+        intro={`We send nurses, caretakers, japa maids, nannies, maids and cooks to homes in ${site.cities.join(" and ")}.`}
         crumbs={[{ href: "/about", label: "About" }]}
       />
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <div className="prose-vcare max-w-2xl text-lg">
+      <section className="wrap grid gap-12 py-12 lg:grid-cols-12 lg:gap-6 lg:py-16">
+        <div className="prose-vcare max-w-[65ch] lg:col-span-5 lg:pr-8">
           {/* TODO: replace with the founders' own story — when V Care started, who runs it, why. */}
           <p>
-            When someone in the family is unwell, ageing or newly born, the whole household changes. Finding a
-            reliable person to help at home is one of the hardest parts.
+            Tell us who needs help, your area and the timings. We suggest someone for a 12-hour, 24-hour or live-in shift.
           </p>
-          <p>
-            V Care exists to make that easier. We work with nurses, caretakers, japa maids, nannies, maids and cooks,
-            and connect them with families who need them, so care can happen where people are most comfortable: at
-            home.
-          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/book" className="btn btn-primary">
+              Book a service
+            </Link>
+            <Link href="/careers" className="btn btn-outline">
+              Register for jobs
+            </Link>
+          </div>
         </div>
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
+        <div className="divide-y divide-line border-y border-line lg:col-span-7">
           {values.map((v) => (
-            <div key={v.title} className="border-t-[3px] border-marigold pt-5">
-              <h2 className="text-2xl text-ink">{v.title}</h2>
-              <p className="mt-2 text-ink-soft">{v.body}</p>
+            <div key={v.title} className="py-6">
+              <h2 className="text-h3">{v.title}</h2>
+              <p className="mt-2 max-w-[65ch]">{v.body}</p>
             </div>
           ))}
-        </div>
-        <div className="mt-16 flex flex-wrap gap-3">
-          <Link href="/book" className="btn btn-primary">
-            Book a service
-          </Link>
-          <Link href="/careers" className="btn btn-outline text-leaf">
-            Work with us
-          </Link>
         </div>
       </section>
     </>

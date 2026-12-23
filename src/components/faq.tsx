@@ -5,17 +5,15 @@ export function Faq({ items, withSchema = true }: { items: { q: string; a: strin
     <>
       <div className="divide-y divide-line border-y border-line">
         {items.map((f) => (
-          <details key={f.q} className="group py-4">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+          <details key={f.q} className="group">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 py-3 font-semibold text-ink underline-offset-[3px] hover:underline active:bg-mist [&::-webkit-details-marker]:hidden">
               {f.q}
-              <span
-                aria-hidden="true"
-                className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-leaf text-leaf transition-transform group-open:rotate-45"
-              >
-                +
+              <span aria-hidden="true" className="w-4 shrink-0 text-center text-leaf">
+                <span className="group-open:hidden">+</span>
+                <span className="hidden group-open:inline">−</span>
               </span>
             </summary>
-            <p className="mt-2 max-w-prose text-ink-soft">{f.a}</p>
+            <p className="max-w-[65ch] pb-4">{f.a}</p>
           </details>
         ))}
       </div>

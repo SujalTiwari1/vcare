@@ -11,18 +11,6 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   hours: "Every day, 8 am – 9 pm",
   cities: ["Mumbai", "Navi Mumbai"],
-  // Localities shown on the site and used for local SEO. Edit freely.
-  areas: {
-    Mumbai: [
-      "Andheri", "Bandra", "Borivali", "Chembur", "Dadar", "Ghatkopar",
-      "Goregaon", "Kandivali", "Kurla", "Malad", "Mulund", "Powai",
-      "Santacruz", "Vile Parle", "Worli", "Colaba",
-    ],
-    "Navi Mumbai": [
-      "Vashi", "Nerul", "Belapur", "Kharghar", "Airoli", "Ghansoli",
-      "Sanpada", "Seawoods", "Kopar Khairane", "Panvel",
-    ],
-  } as Record<string, string[]>,
 } as const;
 
 export function whatsappLink(message?: string) {
@@ -31,3 +19,17 @@ export function whatsappLink(message?: string) {
 }
 
 export const telLink = `tel:${site.phoneE164}`;
+
+/**
+ * Where we work, grouped by Mumbai railway line (single source for the homepage, footer and future pages).
+ * `site.cities` stays the list used by form validation and JSON-LD.
+ */
+export const areaGroups = [
+  { label: "Western line", localities: ["Bandra", "Santacruz", "Vile Parle", "Andheri", "Goregaon", "Malad", "Kandivali", "Borivali"] },
+  { label: "Central line", localities: ["Dadar", "Kurla", "Ghatkopar", "Mulund"] },
+  { label: "Harbour line", localities: ["Chembur"] },
+  { label: "Navi Mumbai", localities: ["Vashi", "Sanpada", "Nerul", "Seawoods", "Belapur", "Kharghar", "Panvel", "Airoli", "Ghansoli", "Kopar Khairane"] },
+  { label: "Also in Mumbai", localities: ["Colaba", "Worli", "Powai"] },
+] as const;
+
+export const nearbyAreasNote = "and nearby areas";

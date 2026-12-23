@@ -8,8 +8,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Fonts are copied into /assets so they're bundled with the deployment
-const baloo = await readFile(join(process.cwd(), "assets/fonts/baloo-2-latin-700-normal.woff"));
+const anek = await readFile(join(process.cwd(), "assets/fonts/anek-latin-latin-700-normal.woff"));
 const mukta = await readFile(join(process.cwd(), "assets/fonts/mukta-latin-400-normal.woff"));
+const mark = `data:image/png;base64,${await readFile(join(process.cwd(), "public/icon-512.png"), "base64")}`;
 
 export default async function OpengraphImage() {
   const flowers = Array.from({ length: 15 });
@@ -44,12 +45,11 @@ export default async function OpengraphImage() {
           ))}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 84, height: 84, borderRadius: 84, background: "#1e5b47", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontFamily: "Baloo", fontSize: 54 }}>
-            V
-          </div>
-          <div style={{ fontFamily: "Baloo", fontSize: 44, color: "#1e5b47" }}>{site.name}</div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse only supports <img> */}
+          <img src={mark} alt="" width={96} height={96} />
+          <div style={{ fontFamily: "Anek", fontSize: 44, color: "#1e5b47" }}>{site.name}</div>
         </div>
-        <div style={{ fontFamily: "Baloo", fontSize: 84, lineHeight: 1, color: "#143f31", marginTop: 26 }}>
+        <div style={{ fontFamily: "Anek", fontSize: 84, lineHeight: 1, color: "#143f31", marginTop: 26 }}>
           Care for your family, at your doorstep.
         </div>
         <div style={{ fontSize: 34, color: "#4a5568", marginTop: 22 }}>
@@ -63,7 +63,7 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Baloo", data: baloo, weight: 700, style: "normal" },
+        { name: "Anek", data: anek, weight: 700, style: "normal" },
         { name: "Mukta", data: mukta, weight: 400, style: "normal" },
       ],
     },

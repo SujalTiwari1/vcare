@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -54,5 +55,7 @@ export async function isAdmin(): Promise<boolean> {
   const sig = raw.slice(lastDot + 1);
   if (!safeEqual(sig, sign(payload))) return false;
   const expires = Number(payload.split(".")[1]);
+  // Cache Components: the current time must be read at request time, never prerendered
+  await io();
   return Number.isFinite(expires) && expires > Date.now();
 }

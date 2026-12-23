@@ -16,17 +16,17 @@ export function PageHero({
 }) {
   const all = [{ href: "/", label: "Home" }, ...crumbs];
   return (
-    <section className="border-b border-line bg-mist">
-      <div className="mx-auto max-w-6xl px-5 pb-12 pt-8 sm:pb-14">
-        <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
-          <ol className="flex flex-wrap gap-1.5">
+    <section className="border-b border-line">
+      <div className="wrap pb-8 pt-4 lg:pb-12">
+        <nav aria-label="Breadcrumb" className="text-sm">
+          <ol className="flex flex-wrap items-center gap-x-2">
             {all.map((c, i) => (
-              <li key={c.href} className="flex items-center gap-1.5">
+              <li key={c.href} className="flex items-center gap-2">
                 {i > 0 && <span aria-hidden="true">/</span>}
                 {i === all.length - 1 ? (
                   <span aria-current="page">{c.label}</span>
                 ) : (
-                  <Link href={c.href} className="hover:text-leaf hover:underline">
+                  <Link href={c.href} className="link link-block">
                     {c.label}
                   </Link>
                 )}
@@ -34,8 +34,8 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        <h1 className="mt-6 max-w-3xl text-[clamp(2.2rem,1.6rem+2.4vw,3.4rem)] text-leaf-deep">{title}</h1>
-        {intro && <p className="mt-4 max-w-2xl text-xl text-ink-soft">{intro}</p>}
+        <h1 className="mt-4 max-w-3xl text-display">{title}</h1>
+        {intro && <p className="mt-4 max-w-[65ch]">{intro}</p>}
         {children}
       </div>
       <JsonLd

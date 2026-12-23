@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/baloo-2/600.css";
-import "@fontsource/baloo-2/700.css";
-import "@fontsource/mukta/400.css";
-import "@fontsource/mukta/600.css";
+import "@fontsource/anek-latin/latin-600.css";
+import "@fontsource/anek-latin/latin-700.css";
+import "@fontsource/mukta/latin-400.css";
+import "@fontsource/mukta/latin-600.css";
 import "./globals.css";
 import { site } from "@/lib/site";
 

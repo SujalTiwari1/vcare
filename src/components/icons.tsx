@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
 /** WhatsApp glyph (lucide no longer ships brand icons) */
@@ -9,25 +10,16 @@ export function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** V Care mark: a "V" cupped like two hands, with a marigold dot */
-export function Logo({ className = "" }: { className?: string }) {
+/** V Care logo: the mark plus a typeset wordmark. Used by the header, footer, admin and 404. */
+export function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <circle cx="20" cy="20" r="20" fill="var(--color-leaf)" />
-        <path
-          d="M9.5 13.5c3.2 0 5 1.6 6.4 4.8L20 27.8l4.1-9.5c1.4-3.2 3.2-4.8 6.4-4.8"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="20" cy="12" r="3.4" fill="var(--color-marigold)" />
-      </svg>
+    <span className="inline-flex items-center gap-2">
+      <span className={`inline-flex shrink-0 rounded-md ${onDark ? "bg-white p-1" : ""}`}>
+        <Image src="/icon-512.png" alt="" width={40} height={40} loading="eager" />
+      </span>
       <span className="leading-none">
-        <span className="block font-display text-[1.35rem] font-bold tracking-tight text-leaf">V Care</span>
-        <span className="block text-[0.72rem] font-semibold text-ink-soft">Health Services</span>
+        <span className={`block font-display text-h3 font-bold ${onDark ? "text-white" : "text-ink"}`}>V Care</span>
+        <span className={`block text-sm font-semibold ${onDark ? "text-white" : "text-ink-soft"}`}>Health Services</span>
       </span>
     </span>
   );
@@ -35,8 +27,9 @@ export function Logo({ className = "" }: { className?: string }) {
 
 /** The toran — a marigold-and-mango-leaf garland hung over the doorway, in scalloped swags. */
 export function Toran({ className = "" }: { className?: string }) {
-  const width = 1200;
-  const swags = 5;
+  // Wide enough that the band is always scaled by its height, so the garland is never cropped
+  const width = 2640;
+  const swags = 11;
   const perSwag = 6; // hanging pieces per swag
   const swagW = width / swags;
   const top = 10;
@@ -50,17 +43,17 @@ export function Toran({ className = "" }: { className?: string }) {
     return { x, y: ropeY(x), leaf: i % 2 === 1, alt: Math.floor(i / 2) % 2 === 0 };
   });
   return (
-    <svg viewBox={`0 0 ${width} 130`} preserveAspectRatio="xMidYMin slice" className={className} aria-hidden="true">
-      <path d={rope} fill="none" stroke="var(--color-marigold-deep)" strokeWidth="2" />
+    <svg viewBox={`0 0 ${width} 100`} preserveAspectRatio="xMidYMin slice" className={className} aria-hidden="true">
+      <path d={rope} fill="none" stroke="var(--color-toran)" strokeWidth="2" />
       {pieces.map((p, i) => (
         <g key={i} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
           {p.leaf ? (
             <path d="M0 0 C 9 16, 7 36, 0 50 C -7 36, -9 16, 0 0 Z" fill={p.alt ? "var(--color-leaf)" : "#2f7a5f"} />
           ) : (
             <>
-              <line x1="0" y1="0" x2="0" y2="32" stroke="var(--color-marigold-deep)" strokeWidth="1.5" />
+              <line x1="0" y1="0" x2="0" y2="32" stroke="var(--color-toran)" strokeWidth="1.5" />
               <circle cx="0" cy="13" r="10" fill={p.alt ? "var(--color-marigold)" : "#f0b24c"} />
-              <circle cx="0" cy="13" r="5" fill="var(--color-marigold-deep)" opacity=".35" />
+              <circle cx="0" cy="13" r="5" fill="var(--color-toran)" opacity=".35" />
               <circle cx="0" cy="33" r="7" fill={p.alt ? "#f0b24c" : "var(--color-marigold)"} />
             </>
           )}
@@ -68,7 +61,7 @@ export function Toran({ className = "" }: { className?: string }) {
       ))}
       {/* knots where swags meet */}
       {Array.from({ length: swags + 1 }).map((_, i) => (
-        <circle key={`k${i}`} cx={i * swagW} cy={top} r="6" fill="var(--color-marigold-deep)" />
+        <circle key={`k${i}`} cx={i * swagW} cy={top} r="6" fill="var(--color-toran)" />
       ))}
     </svg>
   );

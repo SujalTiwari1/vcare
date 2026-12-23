@@ -23,7 +23,7 @@ export function businessJsonLd() {
     telephone: site.phoneE164,
     ...(site.email ? { email: site.email } : {}),
     image: `${site.url}/opengraph-image`,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/icon-512.png`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Mumbai",

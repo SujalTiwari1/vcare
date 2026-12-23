@@ -1,187 +1,197 @@
 import Link from "next/link";
-import { MapPin, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { BookingForm } from "@/components/booking-form";
 import { Faq } from "@/components/faq";
 import { Toran, WhatsAppIcon } from "@/components/icons";
-import { ServiceIcon } from "@/components/service-icon";
-import { services } from "@/lib/services";
+import { PhotoSlot } from "@/components/photo-slot";
+import { RouteMap } from "@/components/route-map";
+import { ServiceList } from "@/components/service-list";
+import { Testimonials } from "@/components/testimonials";
+import { photos } from "@/lib/photos";
+import { allRoles, services } from "@/lib/services";
 import { site, telLink, whatsappLink } from "@/lib/site";
 
+/** "Who needs care?" tiles: each goes to its service page. */
+const picker = [
+  { label: "My parent", hint: "Elderly or bedridden care", slug: "elderly-bedridden-care" },
+  { label: "A patient at home", hint: "Nursing and patient care", slug: "nursing-patient-care" },
+  { label: "My baby", hint: "Japa maid or nanny", slug: "baby-care-nanny" },
+  { label: "Help at home", hint: "Maid, cook or all-rounder", slug: "maid-cook-domestic-help" },
+  { label: "Lab test at home", hint: "Sample collected at your door", slug: "home-lab-sample-collection" },
+];
+
+const why = [
+  { title: "The right person for the job.", body: "A nurse for injections and dressings, a caretaker for daily help, a cook who knows your food." },
+  { title: "Checked for the role.", body: "We select and verify staff as applicable to the role, and tell you what has been checked." },
+  { title: "Shifts that fit your home.", body: "12-hour day, 12-hour night or 24-hour live-in, and part-time for maids and cooks." },
+  { title: "Call us after they start.", body: "If something isn't working, phone or WhatsApp us and we'll help sort it out." },
+];
+
 const steps = [
-  { title: "Tell us what you need", body: "Call, WhatsApp or fill the form. We ask about the patient or your home, the timings and your preferences." },
-  { title: "We suggest suitable staff", body: "We shortlist people with the right experience for the role, with checks as applicable to the role." },
-  { title: "Meet and confirm", body: "Speak to the caregiver, ask your questions and confirm the start date and terms." },
-  { title: "Care begins at home", body: "We stay in touch. If something isn't working, tell us and we'll help sort it out." },
+  { title: "Tell us what you need", body: "Call, WhatsApp or fill in the form. Say who needs help, your area and the timings." },
+  { title: "We suggest someone", body: "We pick people with experience for the role, with checks as applicable to the role." },
+  { title: "Meet and confirm", body: "Speak to the caregiver, ask your questions, and agree the start date, duties and charges." },
+  { title: "Work starts at home", body: "We keep in touch. If something isn't right, tell us." },
 ];
 
 const homeFaqs = [
   {
     q: "Which areas do you serve?",
-    a: `We provide staff across ${site.cities.join(" and ")}. Tell us your locality when you book and we will confirm availability.`,
+    a: `${site.cities.join(" and ")}. Tell us your locality when you book and we'll confirm who is available nearby.`,
   },
   {
     q: "Can I get someone for 24 hours?",
-    a: "Yes. For nursing, patient care, elderly care, baby care and domestic help we can arrange 12-hour day, 12-hour night or 24-hour live-in staff.",
+    a: "Yes. For nursing, patient care, elderly care, baby care and house help we can arrange a 12-hour day, 12-hour night or 24-hour live-in person.",
   },
   {
     q: "Are your staff verified?",
-    a: "We select staff for each role and carry out verification as applicable to the role. Ask us about the checks for the person we suggest.",
+    a: "We select staff for each role and verify them as applicable to the role. Ask us what has been checked for the person we suggest.",
   },
   {
     q: "How do I pay?",
-    a: "We share the charges and payment terms on the call before you confirm. You don't pay anything to send a booking request.",
+    a: "We tell you the charges and payment terms on the phone before you confirm. Sending a booking request costs nothing.",
   },
 ];
+
+const main = "wrap py-16 lg:py-24";
 
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-mist">
-        <Toran className="toran pointer-events-none absolute inset-x-0 top-0 h-[96px] w-full sm:h-[130px]" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-32 sm:pt-40 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:pb-20">
-          <div>
-            <h1 className="text-display text-leaf-deep">
+      <section className="relative overflow-hidden" aria-labelledby="hero-h">
+        <Toran className="toran pointer-events-none absolute inset-x-0 top-0 h-12 w-full sm:h-16" />
+        <div className="wrap grid gap-6 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:pb-24 lg:pt-24">
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
+            <h1 id="hero-h" className="text-display">
               Care for your family, <span className="block">at your doorstep.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-xl text-ink-soft">
-              Nurses, patient caretakers, elderly care, baby care, maids and cooks for homes in{" "}
-              {site.cities.join(" and ")}.
-            </p>
+            <p className="mt-4 max-w-[48ch]">Nurses, caretakers, nannies, maids and cooks for homes in {site.cities.join(" and ")}.</p>
+          </div>
 
-            <h2 className="mt-9 font-sans text-base font-semibold text-ink">What do you need help with?</h2>
-            <ul className="mt-3 flex flex-wrap gap-2.5">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    href={`/services/${s.slug}#book`}
-                    className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-leaf/30 bg-white px-4 py-2.5 font-semibold text-leaf-deep hover:border-leaf hover:bg-leaf hover:text-white"
-                  >
-                    <ServiceIcon slug={s.slug} className="h-[18px] w-[18px]" />
-                    {s.name}
+          <PhotoSlot
+            photo={photos.hero}
+            priority
+            sizes="(min-width: 1200px) 460px, (min-width: 1024px) 40vw, 100vw"
+            className="aspect-[4/3] max-h-48 w-full sm:max-h-64 self-start lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:aspect-[4/5] lg:max-h-none"
+          />
+
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2">
+            <h2 className="font-sans text-base font-semibold">Who needs care?</h2>
+            <ul className="mt-3 grid grid-cols-2 gap-3">
+              {picker.map((p) => (
+                <li key={p.slug} className="last:col-span-2">
+                  <Link href={`/services/${p.slug}`} className="group block h-full rounded-card border border-line px-4 py-3 hover:border-leaf active:bg-mist">
+                    <span className="block font-semibold leading-snug text-ink underline-offset-[3px] group-hover:underline">{p.label}</span>
+                    <span className="mt-1 block text-sm leading-snug">{p.hint}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <aside className="rounded-3xl bg-white p-6 shadow-[0_1px_0_var(--color-line),0_18px_40px_-20px_rgb(20_63_49/0.35)] sm:p-7">
-            <p className="font-display text-2xl font-bold text-ink">Talk to us now</p>
-            <p className="mt-1 text-ink-soft">Tell us about the patient or your home. We&apos;ll suggest the right person.</p>
-            <div className="mt-5 grid gap-3">
-              <a href={telLink} className="btn btn-primary w-full text-lg">
-                <Phone className="h-5 w-5" aria-hidden="true" /> Call {site.phoneDisplay}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={telLink} className="btn btn-primary tabular-nums">
+                <Phone size={20} strokeWidth={1.75} aria-hidden="true" /> Call {site.phoneDisplay}
               </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn w-full bg-[#25D366] text-lg text-white hover:bg-[#1ebe5b]">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                 <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
               </a>
             </div>
-            <p className="mt-5 flex items-start gap-2 text-sm text-ink-soft">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-marigold-deep" aria-hidden="true" />
-              Serving all of {site.cities.join(" and ")}
-            </p>
-          </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* Two paths: one strip */}
+      <section className="border-y border-line" aria-label="Book care or find work">
+        <div className="wrap grid divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="py-8 md:pr-8 lg:py-12">
+            <h2 className="text-h3">Need care at home?</h2>
+            <p className="mb-4 mt-2">Send us the details and we&apos;ll call you to confirm.</p>
+            <Link href="/book" className="btn btn-primary">Book a service</Link>
+          </div>
+          <div className="py-8 md:pl-8 lg:py-12">
+            <h2 className="text-h3">Looking for work?</h2>
+            <p className="mb-4 mt-2">Register once. We call when there is a job near you.</p>
+            <Link href="/careers" className="btn btn-outline">Register for jobs</Link>
+          </div>
         </div>
       </section>
 
       {/* Services */}
-      <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="services-h">
-        <div className="max-w-2xl">
-          <h2 id="services-h" className="text-4xl text-ink">Home care services</h2>
-          <p className="mt-3 text-lg text-ink-soft">
-            Choose a service to see what&apos;s included, the shifts available and how to book.
-          </p>
+      <section className={main} aria-labelledby="services-h">
+        <h2 id="services-h" className="mb-8 text-h2">Home care services</h2>
+        <ServiceList services={services} />
+      </section>
+
+      {/* Why V Care */}
+      <section className="bg-mist" aria-labelledby="why-h">
+        <div className={`${main} grid gap-8 lg:grid-cols-12 lg:gap-6`}>
+          <PhotoSlot photo={photos.why} sizes="(min-width: 1200px) 460px, (min-width: 1024px) 40vw, 100vw" className="aspect-[4/5] w-full max-w-md self-start lg:col-span-5 lg:max-w-none" />
+          <div className="lg:col-span-7 lg:pl-8">
+            <h2 id="why-h" className="text-h2">Why families choose V Care</h2>
+            <ul className="mt-8 divide-y divide-line border-y border-line">
+              {why.map((w) => (
+                <li key={w.title} className="max-w-[65ch] py-4">
+                  <strong className="font-semibold text-ink">{w.title}</strong> {w.body}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
-          {services.map((s) => (
-            <li key={s.slug} className="border-t border-line">
-              <Link href={`/services/${s.slug}`} className="group flex gap-5 py-6">
-                <span className="mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-marigold-tint text-marigold-deep">
-                  <ServiceIcon slug={s.slug} className="h-6 w-6" />
-                </span>
-                <span>
-                  <span className="block font-display text-2xl font-bold text-ink group-hover:text-leaf">{s.name}</span>
-                  <span className="mt-1 block text-ink-soft">{s.short}</span>
-                  <span className="mt-2 block text-sm font-semibold text-leaf">{s.shifts.join(" / ")}</span>
-                </span>
-              </Link>
+      </section>
+
+      {/* How booking works: a real sequence, so numbered */}
+      <section className="wrap py-12 lg:py-16" aria-labelledby="how-h">
+        <h2 id="how-h" className="text-h2">How booking works</h2>
+        <ol className="mt-8 grid lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.title} className="border-l border-line pb-6 pl-4 last:pb-0 lg:border-l-0 lg:border-t lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-4">
+              <h3 className="text-h3">
+                <span className="mr-2 tabular-nums text-leaf">{i + 1}.</span>
+                {s.title}
+              </h3>
+              <p className="mt-2">{s.body}</p>
             </li>
           ))}
-          <li className="border-t border-line py-6 md:pl-[68px]">
-            <p className="font-display text-2xl font-bold text-ink">Not sure what you need?</p>
-            <p className="mt-1 text-ink-soft">Describe the situation and we&apos;ll help you decide.</p>
-            <a href={telLink} className="mt-2 inline-block font-semibold text-leaf underline underline-offset-4">
-              Call {site.phoneDisplay}
-            </a>
-          </li>
-        </ul>
+        </ol>
       </section>
 
-      {/* How it works — a real sequence, so numbered */}
-      <section className="bg-leaf-deep text-white" aria-labelledby="how-h">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <h2 id="how-h" className="text-4xl">How booking works</h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.title} className="relative">
-                <span className="font-display text-5xl font-bold text-marigold">{i + 1}</span>
-                <h3 className="mt-2 text-xl">{s.title}</h3>
-                <p className="mt-2 text-white/75">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+      {/* Where we work */}
+      <section className="border-t border-line" aria-labelledby="areas-h">
+        <div className={main}>
+          <h2 id="areas-h" className="text-h2">Where we work</h2>
+          <p className="mb-8 mt-3">Don&apos;t see your area? Ask us on WhatsApp.</p>
+          <RouteMap />
         </div>
       </section>
 
-      {/* Areas */}
-      <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="areas-h">
-        <div className="grid gap-10 md:grid-cols-[1fr_2fr]">
-          <div>
-            <h2 id="areas-h" className="text-4xl text-ink">Where we work</h2>
-            <p className="mt-3 text-lg text-ink-soft">
-              Home care across {site.cities.join(" and ")}. Don&apos;t see your area? Ask us.
-            </p>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2">
-            {Object.entries(site.areas).map(([city, areas]) => (
-              <div key={city}>
-                <h3 className="text-2xl text-leaf">{city}</h3>
-                <p className="mt-2 leading-8 text-ink-soft">{areas.join(", ")} and nearby</p>
-              </div>
-            ))}
+      {/* Jobs */}
+      <section className="on-dark bg-leaf-deep text-white" aria-labelledby="jobs-h">
+        <div className={`${main} grid items-center gap-8 lg:grid-cols-12 lg:gap-6`}>
+          <PhotoSlot photo={photos.jobs} sizes="(min-width: 1200px) 460px, (min-width: 1024px) 40vw, 100vw" className="aspect-[4/5] w-full max-w-md lg:col-span-5 lg:max-w-none" />
+          <div className="lg:col-span-7 lg:pl-8">
+            <h2 id="jobs-h" className="text-h2">Looking for work in home care?</h2>
+            <p className="mt-4 max-w-[65ch]">We register these jobs: {allRoles.join(", ")}.</p>
+            <p className="mt-4 max-w-[65ch]">Registering on this website is free.</p>
+            <Link href="/careers" className="btn btn-light mt-8">Register for jobs</Link>
           </div>
         </div>
       </section>
 
-      {/* Job seekers */}
-      <section className="bg-marigold-tint" aria-labelledby="jobs-h">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
-            <h2 id="jobs-h" className="text-4xl text-ink">Looking for work in home care?</h2>
-            <p className="mt-3 text-lg text-ink">
-              Nurses, caretakers, japa maids, nannies, maids and cooks: register with V Care and we&apos;ll call you
-              when there&apos;s a job near you.
-            </p>
-          </div>
-          <Link href="/careers" className="btn btn-primary shrink-0 px-7 text-lg">
-            Register for jobs
-          </Link>
-        </div>
-      </section>
+      <Testimonials />
 
-      {/* Book + FAQ */}
-      <section id="book" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20" aria-labelledby="book-h">
-        <div className="grid gap-14 lg:grid-cols-[1.25fr_1fr]">
-          <div>
-            <h2 id="book-h" className="text-4xl text-ink">Book a service</h2>
-            <p className="mb-8 mt-3 text-lg text-ink-soft">Takes about two minutes. We&apos;ll call you to confirm the details.</p>
-            <BookingForm />
-          </div>
-          <div>
-            <h2 className="text-3xl text-ink">Common questions</h2>
-            <div className="mt-6">
-              <Faq items={homeFaqs} />
+      {/* Booking form + FAQ */}
+      <section id="book" className="scroll-mt-24 bg-mist" aria-labelledby="book-h">
+        <div className={`${main} grid gap-12 lg:grid-cols-12 lg:gap-6`}>
+          <div className="lg:col-span-7">
+            <h2 id="book-h" className="text-h2">Book a service</h2>
+            <p className="mb-6 mt-3">We&apos;ll call you to confirm the details.</p>
+            <div className="rounded-card border border-line bg-white p-4 sm:p-8">
+              <BookingForm />
             </div>
+          </div>
+          <div className="lg:col-span-5 lg:pl-8">
+            <h2 className="mb-6 text-h2">Common questions</h2>
+            <Faq items={homeFaqs} />
           </div>
         </div>
       </section>

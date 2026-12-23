@@ -19,17 +19,19 @@ export default function BookPage() {
         intro="Fill in the form and we'll call you to confirm. Prefer to talk? Call or WhatsApp us."
         crumbs={[{ href: "/book", label: "Book a service" }]}
       />
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[1.6fr_1fr]">
-        <BookingForm />
-        <aside className="h-fit rounded-2xl bg-mist p-6">
-          <h2 className="text-2xl text-ink">Need someone urgently?</h2>
-          <p className="mt-2 text-ink-soft">Calling is the fastest way to reach us.</p>
-          <div className="mt-5 grid gap-3">
-            <a href={telLink} className="btn btn-primary w-full">
-              <Phone className="h-4 w-4" aria-hidden="true" /> Call {site.phoneDisplay}
+      <section className="wrap grid gap-12 py-12 lg:grid-cols-12 lg:gap-6 lg:py-16">
+        <div className="rounded-card border border-line p-4 sm:p-8 lg:col-span-7">
+          <BookingForm />
+        </div>
+        <aside className="h-fit lg:col-span-5 lg:pl-8">
+          <h2 className="text-h3">Need someone urgently?</h2>
+          <p className="mt-2">Calling is the quickest way to reach us.</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={telLink} className="btn btn-outline tabular-nums">
+              <Phone size={20} strokeWidth={1.75} aria-hidden="true" /> Call {site.phoneDisplay}
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn w-full bg-[#25D366] text-white hover:bg-[#1ebe5b]">
-              <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+              <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
             </a>
           </div>
         </aside>
