@@ -26,9 +26,9 @@ function photo(file: string, alt: string, position = "50% 30%") {
 export type Photo = ReturnType<typeof photo>;
 
 export const photos = {
-  hero: photo("hero-caregiver-elderly", "A caregiver sitting beside an elderly woman at home, both smiling"),
-  why: photo("why-families-caregiver", "A caregiver helping a family at home in their living room"),
-  jobs: photo("jobs-caregiver", "A smiling caregiver in a home care uniform"),
+  hero: photo("hero-caregiver-elderly", "A V Care caregiver being welcomed at the front door of a family home, with an elderly man seated inside"),
+  why: photo("why-families-caregiver", "A V Care caregiver walking arm in arm with a smiling elderly man at home"),
+  jobs: photo("jobs-caregiver", "Four smiling V Care team members in green and white uniforms"),
 };
 
 /** Optional thumbnails for the service rows: a row shows one only when its file exists. */

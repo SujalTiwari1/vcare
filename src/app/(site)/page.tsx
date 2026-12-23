@@ -4,7 +4,6 @@ import { BookingForm } from "@/components/booking-form";
 import { Faq } from "@/components/faq";
 import { Toran, WhatsAppIcon } from "@/components/icons";
 import { PhotoSlot } from "@/components/photo-slot";
-import { RouteMap } from "@/components/route-map";
 import { ServiceList } from "@/components/service-list";
 import { Testimonials } from "@/components/testimonials";
 import { photos } from "@/lib/photos";
@@ -159,8 +158,13 @@ export default function HomePage() {
       <section className="border-t border-line" aria-labelledby="areas-h">
         <div className={main}>
           <h2 id="areas-h" className="text-h2">Where we work</h2>
-          <p className="mb-8 mt-3">Don&apos;t see your area? Ask us on WhatsApp.</p>
-          <RouteMap />
+          <p className="mt-3 max-w-[65ch] text-lg">
+            We provide home care all over {site.cities.join(" and ")}. Tell us your area when you book and we will send
+            someone who can reach you.
+          </p>
+          <a href={whatsappLink("Hello V Care, I would like care at home in ")} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block">
+            Not sure we reach you? Ask us on WhatsApp
+          </a>
         </div>
       </section>
 

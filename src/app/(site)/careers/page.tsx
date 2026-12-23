@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ApplicationForm } from "@/components/application-form";
+import { JobForms } from "@/components/job-forms";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { allRoles } from "@/lib/services";
@@ -21,8 +21,8 @@ export default function CareersPage() {
         crumbs={[{ href: "/careers", label: "Jobs at V Care" }]}
       />
       <section className="wrap grid gap-12 py-12 lg:grid-cols-12 lg:gap-6 lg:py-16">
-        <div className="rounded-card border border-line p-4 sm:p-8 lg:col-span-7">
-          <ApplicationForm />
+        <div className="lg:col-span-7">
+          <JobForms />
         </div>
         <aside className="grid h-fit gap-8 lg:col-span-5 lg:pl-8">
           <div>

@@ -26,10 +26,11 @@ export function businessJsonLd() {
     logo: `${site.url}/icon-512.png`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Mumbai",
-      addressRegion: "Maharashtra",
+      addressLocality: `${site.address.locality}, ${site.address.city}`,
+      addressRegion: site.address.region,
       addressCountry: "IN",
     },
+    founder: { "@type": "Person", name: site.founder },
     areaServed: site.cities.map((c) => ({ "@type": "City", name: c })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
